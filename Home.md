@@ -20,9 +20,10 @@ The only good way to control internet gaming is to have a AWS instance (or simil
 
 ### LAN Gaming
 
-This is the environment that will initially be targeted. Assuming there is a blue tooth network or LAN network available, players should be able to discover each other with UDP broadcast beacons. 
+This is the environment that will initially be targeted. Assuming there is some kind of access point or LAN network available, players should be able to discover each other with UDP broadcast beacons.
 
-### Adhoc Gaming
+### Tethered Gaming
 
-This is the environment where players connect directly to each other without some central switch/router/AP to go through.
+This is the environment where players connect directly to each other without some central switch/router/AP to go through. Once tethered, this is very much like the LAN gaming.
+
 
