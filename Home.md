@@ -10,20 +10,7 @@ My personal game design sandbox that aims to provide casual/social game mechanic
 
 # Components
 
-## Network Discovery
+## [Networking]
 
-One of the key concepts with cafe is the ability for friends to be able to play multiplayer where ever they are. This means that cafe needs to employ a means to allow users to discover themselves. The way this is done can change from environment to environment.
-
-### Internet Gaming
-
-The only good way to control internet gaming is to have a AWS instance (or similar) that controls all of the traffic and game state.
-
-### LAN Gaming
-
-This is the environment that will initially be targeted. Assuming there is some kind of access point or LAN network available, players should be able to discover each other with UDP broadcast beacons.
-
-### Tethered Gaming
-
-This is the environment where players connect directly to each other without some central switch/router/AP to go through. Once tethered, this is very much like the LAN gaming.
 
 
