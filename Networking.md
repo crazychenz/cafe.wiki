@@ -18,19 +18,21 @@ Without a local network to connect to, some users may be required to setup their
 
 ### Discovery packet
 
->   string - [length (u32)][data]
->   
->   entry_count (u32) - Number of service entries
->   
->   entry-N - [string] - URI that indicates a service to connect to
->   * udp://<ip>:<port>
->   * tcp://<ip>:<port>
->   * https://<ip>[:<port>]
->   
->   payload - <entry_count>[entry-N]
->   
->   packet - <payload><HMAC(key, payload)>
+```
+string - [length (u32)][data]
+
+entry_count (u32) - Number of service entries
   
+entry-N - [string] - URI that indicates a service to connect to
+* udp://<ip>:<port>
+* tcp://<ip>:<port>
+* https://<ip>[:<port>]
+
+payload - <entry_count>[entry-N]
+
+packet - <payload><HMAC(key, payload)>
+```
+
 ## Network (internal) RPC
   
 TODO: Design a solid RPC protocol.
