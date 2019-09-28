@@ -2,6 +2,18 @@
 
 [[diagrams/cafe-netdesign.png]]
 
+The above diagram is a high level overview of the networked architecture. Below is a brief break down each of the components along with their responsibilities, roles, and communication paths.
+
+## Message Queue
+The message queue is essentially where all communications occur between all servers and clients. Although the message queue will always be "closer" to the server, by design it remains an independent entity that both servers and clients connect to. In other words, all server instances and client instances will "connect" to the message queue's "listening" port for all further communications.
+
+Another optional API that all cafe clients must observe from the message queue is the API that controls the transition from one message queue to another. This requirement ensures that the system can scale in the future. The way this works is that users will connect to a gateway message queue and then a server may instruct that client to reconnect to another message queue service somewhere else.
+
+Since both cafe clients and cafe servers connect to the message queue as clients of the message queue, it is paramount that cafe client users do not connect to a message queue as a server. To prevent this behavior, authentication will be implemented between servers and message queues. Server's that can not authenticate themselves will be denied access to the message queue. Once a server is authentication and authorized to participate in the message queue, it may perform all the duties of a service and broadcast state updates to all joined users. In contrast, connecting as a client can be performed by anyone, but the only messages a client is allowed to produce will be direct communication to the message queue for a service to pickup (i.e. a client can only talk to a server instance, not other clients).
+
+## Server Controller
+The purpose
+
 # Network Protocols
 
 ## Network Discovery
