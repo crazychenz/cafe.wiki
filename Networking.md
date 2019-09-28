@@ -12,7 +12,15 @@ Another optional API that all cafe clients must observe from the message queue i
 Since both cafe clients and cafe servers connect to the message queue as clients of the message queue, it is paramount that cafe client users do not connect to a message queue as a server. To prevent this behavior, authentication will be implemented between servers and message queues. Server's that can not authenticate themselves will be denied access to the message queue. Once a server is authentication and authorized to participate in the message queue, it may perform all the duties of a service and broadcast state updates to all joined users. In contrast, connecting as a client can be performed by anyone, but the only messages a client is allowed to produce will be direct communication to the message queue for a service to pickup (i.e. a client can only talk to a server instance, not other clients).
 
 ## Server Controller
-The purpose
+The primary purpose of the server controller is to facilitate the serialization of responses and parsing of client requests. In general, all client requests are parsed and sent to the Server Model for handling. The server will also broadcast critical state information to all relevant users based on signals thrown or a periodic updater.
+
+In addition to the processing of requests, responses, and broadcasts, the server controller is also responsible for arbitrating administrator controls. Administration controls allow an administrator to query or inject arbitrary updates to the Server Model.
+
+## Server Model
+The Server Model holds the critical state of all objects in the scene graph as well as the recent history of all relevant state changes. The server model also serves as the authoritative physics engine of the game state. Generally, the design is that when a client action requests comes in, the server performs the request and eventually responds with the update. While the server model was processing the request, the client has gone on to make other requests asynchronously. Several considerations are made to synchronize all of the interactions between the clients:
+
+* When clients perform actions on other clients, the action is performed based on the state of the scene graph at the time of the incoming action minus the client's latency.
+* When clients stop moving, within a given threshold, their position is updated to the server position. Note: This assumes that the client collisions are a close match to the server collisions.
 
 # Network Protocols
 
