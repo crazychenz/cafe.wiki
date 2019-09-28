@@ -14,13 +14,16 @@ Since both cafe clients and cafe servers connect to the message queue as clients
 ## Server Controller
 The primary purpose of the server controller is to facilitate the serialization of responses and parsing of client requests. In general, all client requests are parsed and sent to the Server Model for handling. The server will also broadcast critical state information to all relevant users based on signals thrown or a periodic updater.
 
-In addition to the processing of requests, responses, and broadcasts, the server controller is also responsible for arbitrating administrator controls. Administration controls allow an administrator to query or inject arbitrary updates to the Server Model.
+In addition to the processing of requests, responses, and broadcasts, the server controller is also responsible for arbitrating administrator controls. **Administration controls** allow an administrator to query or inject arbitrary updates to the Server Model.
 
 ## Server Model
 The Server Model holds the critical state of all objects in the scene graph as well as the recent history of all relevant state changes. The server model also serves as the authoritative physics engine of the game state. Generally, the design is that when a client action requests comes in, the server performs the request and eventually responds with the update. While the server model was processing the request, the client has gone on to make other requests asynchronously. Several considerations are made to synchronize all of the interactions between the clients:
 
 * When clients perform actions on other clients, the action is performed based on the state of the scene graph at the time of the incoming action minus the client's latency.
 * When clients stop moving, within a given threshold, their position is updated to the server position. Note: This assumes that the client collisions are a close match to the server collisions.
+
+## Admin Viewer / Client Viewer
+All viewers in Godot are the result of the state of viewports and camera settings from the scene graph. Although more advanced setups can be designed in at a later date, it is assumed that there is only one viewport per cafe process.
 
 # Network Protocols
 
