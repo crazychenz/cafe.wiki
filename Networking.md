@@ -1,6 +1,6 @@
 # Network Design
 
-![](https://github.com/crazychenz/cafe.wiki/diagrams/cafe-netdesign.png)
+[[diagrams/cafe-netdesign.png]]
 
 # Network Protocols
 
