@@ -1,3 +1,5 @@
+[Message Queue](message-queue)
+
 # [Network Design](#network-design)
 
 [[diagrams/cafe-netdesign.png]]
