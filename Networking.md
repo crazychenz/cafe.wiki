@@ -4,7 +4,7 @@
 
 The above diagram is a high level overview of the networked architecture. Below is a brief break down each of the components along with their responsibilities, roles, and communication paths.
 
-## Message Queue
+## [Message Queue](#message-queue)
 The message queue is where all communications occur between all services and clients. Although the message queue will always be "closer" to the server, by design it remains an independent entity that both servers and clients connect to. In other words, all server instances and client instances will "connect" to the message queue's "listening" port for all communications.
 
 Another optional API that all cafe clients must observe from the message queue is the API that controls the transition from one message queue to another. This requirement ensures that the system can scale in the future. The way this works is that users will connect to a gateway message queue and then a server may instruct that client to reconnect to another message queue service somewhere else.
@@ -23,35 +23,35 @@ The original message queue was tightly coupled to the server. It makes more natu
 
 The solution is to just use more channels. Channels already provide a simple multiplexing capability to the message queue and we should just use more of them. The original message queue managed channels by String. A better way to manage these is with opaque pointers and then simply alias the broadcast channels for easy lookup. Aliasing the broadcast channels also provides a great hooking point for matchmaking or redirecting without explicitly having the client connect to a new service (for smaller installations). Each client and service can manage the channel opaque pointer they are a member of and the message queue will enforce members only to prevent random chatter and lurking from outside members.
 
-## Server Controller
+## [Server Controller](#server-controller)
 The primary purpose of the server controller is to facilitate the serialization of responses and parsing of client requests. In general, all client requests are parsed and sent to the Server Model for handling. The server will also broadcast critical state information to all relevant users based on signals thrown or a periodic updater.
 
 In addition to the processing of requests, responses, and broadcasts, the server controller is also responsible for arbitrating administrator controls. **Administration controls** allow an administrator to query or inject arbitrary updates to the Server Model.
 
-## Server Model
+## [Server Model](#server-model)
 The Server Model holds the critical state of all objects in the scene graph as well as the recent history of all relevant state changes. The server model also serves as the authoritative physics engine of the game state. Generally, the design is that when a client action requests comes in, the server performs the request and eventually responds with the update. While the server model was processing the request, the client has gone on to make other requests asynchronously. Several considerations are made to synchronize all of the interactions between the clients:
 
 * When clients perform actions on other clients, the action is performed based on the state of the scene graph at the time of the incoming action minus the client's latency.
 * When clients stop moving, within a given threshold, their position is updated to the server position. Note: This assumes that the client collisions are a close match to the server collisions.
 
-## Admin Viewer / Client Viewer
+## [Admin Viewer / Client Viewer](#viewer)
 All viewers in Godot are the result of the state of viewports and camera settings from the scene graph. Although more advanced setups can be designed in at a later date, it is assumed that there is only one viewport per cafe process.
 
-# Network Protocols
+# [Network Protocols](#network-protocols)
 
-## Network Discovery
+## [Network Discovery](#network-discovery)
 
 One of the key concepts with cafe is the ability for friends to be able to play multiplayer where ever they are. This means that cafe needs to employ a means to allow users to discover themselves. The way this is done can change from environment to environment.
 
-### Internet Gaming
+### [Internet Gaming](#internet-gaming)
 
 The only good way to control internet gaming is to have a centralized service (like an AWS service) that controls all of the traffic and game state. Discovery will be made by using a well known ReST endpoint. 
 
-### Local Service Discovery
+### [Local Service Discovery](#local-service-discovery)
 
 This is the environment that will initially be targeted. The basic premise is to start a server and beacon an advertisement out to any connected networks on a known UDP port. Each beacon will be signed with a sort of HMAC-SHA256. The user can optionally set a white list to only accept authenticated client messages. 
 
-### Tethered Gaming
+### [Tethered Gaming](#tethered-gaming)
 
 Without a local network to connect to, some users may be required to setup their own ad-hoc networks. Once an adhoc network has been setup, all of the same behaviors found in "Local Service Discovery" should apply. A future version of this should assist the user with setting up the tethering as much as policy will allow.
 
