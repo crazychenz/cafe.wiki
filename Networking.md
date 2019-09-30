@@ -1,7 +1,4 @@
-[create an anchor](#network-design)
-
-(#network-design)
-# Network Design
+# [Network Design](#network-design)
 
 [[diagrams/cafe-netdesign.png]]
 
