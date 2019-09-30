@@ -1,8 +1,12 @@
 # [Overview](#overview)
 
-The design of cafe is inspired by the model-view-controller pattern. The diagram below is a high level overview of the game network architecture. The idea is to centralize command and control of the game state through _Controller_ objects but allow the _Viewers_ to passively be controlled by the model. 
+The design of cafe is inspired by the model-view-controller (MVC) pattern. The diagram below is a high level overview of the game network architecture. The idea is to centralize command and control of the game state through _Controller_ objects but allow the _Viewers_ to passively be controlled by the _Model_. This pattern fits the use cases usually imposed on developers by convenience tools. In other words, the hope is that this pattern provides the best of all worlds. 
 
 The _Model_ itself is duplicated on the client side and the server side with various synchronization mechanisms planned to support any type of networked game play required. For completeness, the design mandates that the service is authoritative at all times with the acknowledgement that the client will be operating ahead of the service at all times due to latency. If cafe requires a real-time handling of client actions in the future, the plan is to simply store a history of state and allow the client to take action based upon the most recent latency metrics gathered. That said, none of this is required at this time and will be ignored in implementation for now.
+
+In summary, we've developed a nice symmetrical pattern that looks like:
+
+`Viewer <- Model <-> Controller <-> MsgQ <-> Controller <-> Model -> Viewer`
 
 # [Network Design](#network-design)
 
