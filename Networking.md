@@ -1,8 +1,14 @@
+# [Overview](#overview)
+
+The design of cafe is inspired by the model-view-controller pattern. The diagram below is a high level overview of the game network architecture. The idea is to centralize command and control of the game state through _Controller_ objects but allow the _Viewers_ to passively be controlled by the model. 
+
+The _Model_ itself is duplicated on the client side and the server side with various synchronization mechanisms planned to support any type of networked game play required. For completeness, the design mandates that the service is authoritative at all times with the acknowledgement that the client will be operating ahead of the service at all times due to latency. If cafe requires a real-time handling of client actions in the future, the plan is to simply store a history of state and allow the client to take action based upon the most recent latency metrics gathered. That said, none of this is required at this time and will be ignored in implementation for now.
+
 # [Network Design](#network-design)
 
 [[diagrams/cafe-netdesign.png]]
 
-The above diagram is a high level overview of the networked architecture. Below is a brief break down each of the components along with their responsibilities, roles, and communication paths.
+Below is a brief break down each of the components along with their responsibilities, roles, and communication paths. 
 
 ## [Message Queue](#message-queue)
 The message queue is where all communications occur between all services and clients. Although the message queue will always be "closer" to the server, by design it remains an independent entity that both servers and clients connect to. In other words, all server instances and client instances will "connect" to the message queue's "listening" port for all communications.
