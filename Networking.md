@@ -5,11 +5,18 @@
 The above diagram is a high level overview of the networked architecture. Below is a brief break down each of the components along with their responsibilities, roles, and communication paths.
 
 ## Message Queue
-The message queue is essentially where all communications occur between all servers and clients. Although the message queue will always be "closer" to the server, by design it remains an independent entity that both servers and clients connect to. In other words, all server instances and client instances will "connect" to the message queue's "listening" port for all further communications.
+The message queue is where all communications occur between all services and clients. Although the message queue will always be "closer" to the server, by design it remains an independent entity that both servers and clients connect to. In other words, all server instances and client instances will "connect" to the message queue's "listening" port for all communications.
 
 Another optional API that all cafe clients must observe from the message queue is the API that controls the transition from one message queue to another. This requirement ensures that the system can scale in the future. The way this works is that users will connect to a gateway message queue and then a server may instruct that client to reconnect to another message queue service somewhere else.
 
-Since both cafe clients and cafe servers connect to the message queue as clients of the message queue, it is paramount that cafe client users do not connect to a message queue as a server. To prevent this behavior, authentication will be implemented between servers and message queues. Server's that can not authenticate themselves will be denied access to the message queue. Once a server is authentication and authorized to participate in the message queue, it may perform all the duties of a service and broadcast state updates to all joined users. In contrast, connecting as a client can be performed by anyone, but the only messages a client is allowed to produce will be direct communication to the message queue for a service to pickup (i.e. a client can only talk to a server instance, not other clients).
+Since both cafe clients and cafe servers connect to the message queue as network clients of the message queue, it is paramount that cafe client users do not connect to a message queue as a server. Roles have been defined for the message queue to prevent any spoofing as a service. All services will authenticate as a service with the message queue to ensure that game clients may trust the information they read as coming from a service. In this model, the message queue itself is responsible for enforcing these roles and any required authentication.
+
+At this time, there are 3 defines communication paths that the message queue supports:
+
+* **Broadcast Channels** - Public channels where the client may request public information about the room or more commonly where the service will broadcast state updates that all members should be aware of. This channel is public and all communications made on this channel are seen by all members of a "room".
+* **Unicast Channel** - A private channel that is automatically established with the service whenever a client joins a Broadcast Channel. This is where the client may have private communications with the registered service. Another secondary role of this channel is to allow the request of a private channel registration.
+* **Private Channel** - A client controlled private channel to allow a client to client or client to party communication that doesn't need to involve the service. The general idea is for a client to request the channel and then only members within the channel can invite other members.
+
 
 ## Server Controller
 The primary purpose of the server controller is to facilitate the serialization of responses and parsing of client requests. In general, all client requests are parsed and sent to the Server Model for handling. The server will also broadcast critical state information to all relevant users based on signals thrown or a periodic updater.
