@@ -13,6 +13,7 @@ My personal game design sandbox that aims to provide casual/social game mechanic
 ## [[Networking]]
 ## [[Assets]]
 ## [[Games]]
+## [[Cafe Lexicon]]
 
 
 
