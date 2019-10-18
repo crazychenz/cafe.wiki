@@ -8,7 +8,8 @@ Any randomness needs to be able to be rendered deterministic for testing, debugg
 
 ## Protocols
 
+* All services must provide a unique object_id used by the local-msgq for routing.
+
 * All services must honor msgq_unicast_registration_notification and msgq_registration_response messages and behaviors.
 
 * All services must provide the standard echo_request, echo_response message types and behavior.
-
