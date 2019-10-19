@@ -13,3 +13,5 @@ Any randomness needs to be able to be rendered deterministic for testing, debugg
 * All services must honor msgq_unicast_registration_notification and msgq_registration_response messages and behaviors.
 
 * All services must provide the standard echo_request, echo_response message types and behavior.
+
+* All services must provide a 'service_ready' signal at its top level node. This allows test clients to immediately determine when the service has completed its initial negotiation with the msgq registration process.
