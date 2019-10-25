@@ -1,8 +1,0 @@
-Client Initiated Protocols
-
-Service Initiated Protocols
-
-Client & Service Initiated Protocols
-
-Ping a.k.a "Echo Request/Response"
-
