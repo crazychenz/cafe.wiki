@@ -18,16 +18,26 @@ Ping a.k.a "Echo Request/Response"
 * The only valid purpose of an echo request for a client is to verify service responsiveness.
 * The only valid purposes of an echo request for a client is to verify client responsiveness and client latency.
 
-Echo Request
-============
+Echo Request Message
+=====================
 
-| Property | Type | Description |
-| ---      | ---  | ---         |
-| channel_id | int | |
-| direction | int | |
-| data | string | |
+.. list-table:: 
+   :header-rows: 1
 
-Example Request::
+   * - Property
+     - Type
+     - Description
+   * - channel_id
+     - int
+     - Channel ID
+   * - direction
+     - int
+     - Direction
+   * - data
+     - string
+     - Data to echo
+
+Example Echo Request::
   
   {
       'type': 'echo_request',
@@ -36,3 +46,30 @@ Example Request::
       'data': "[data]"
   }
 
+Echo Response Message
+=====================
+
+.. list-table:: 
+   :header-rows: 1
+
+   * - Property
+     - Type
+     - Description
+   * - channel_id
+     - int
+     - Channel ID
+   * - direction
+     - int
+     - Direction
+   * - data
+     - string
+     - Data to echo
+
+Example Echo Request::
+  
+  {
+      'type': 'echo_response',
+      'direction': [direction],
+      'channel_id': [channel_id],
+      'data': "[data]"
+  }
