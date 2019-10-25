@@ -28,6 +28,7 @@ Echo Request
 | data | string | |
 
 Example Request::
+  
   {
       'type': 'echo_request',
       'direction': [direction],
