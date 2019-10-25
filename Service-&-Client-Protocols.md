@@ -19,10 +19,12 @@
 | data | string | |
 
 Example Request:
-`{`
-    `'type': 'echo_request',`
-    `'direction': [direction],`
-    `'channel_id': [channel_id],`
-    `'data': "[data]"`
-`}`
+`
+{
+    'type': 'echo_request',
+    'direction': [direction],
+    'channel_id': [channel_id],
+    'data': "[data]"
+}
+`
 
